@@ -1,0 +1,340 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Teko:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --valorant-bg: #0F1923;
+    --valorant-red: #FF4655;
+    --valorant-white: #ECE8E1;
+    --valorant-gray: #768079;
+    --valorant-dark: #1A242D;
+    --valorant-darker: #081017;
+    --valorant-gold: #FFD700;
+    --valorant-cyan: #00D4FF;
+
+    --background: 210 30% 9%;
+    --foreground: 40 20% 90%;
+    --card: 210 25% 13%;
+    --card-foreground: 40 20% 90%;
+    --popover: 210 30% 9%;
+    --popover-foreground: 40 20% 90%;
+    --primary: 355 100% 64%;
+    --primary-foreground: 40 20% 95%;
+    --secondary: 150 5% 45%;
+    --secondary-foreground: 40 20% 90%;
+    --muted: 210 25% 15%;
+    --muted-foreground: 150 5% 55%;
+    --accent: 355 100% 64%;
+    --accent-foreground: 40 20% 95%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 20% 20%;
+    --input: 210 20% 20%;
+    --ring: 355 100% 64%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    background-color: var(--valorant-bg);
+    color: var(--valorant-white);
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+.font-teko {
+  font-family: 'Teko', sans-serif;
+}
+
+.font-rajdhani {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.font-inter {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Valorant Button Style */
+.btn-valorant {
+  position: relative;
+  background-color: var(--valorant-red);
+  color: var(--valorant-white);
+  font-family: 'Teko', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.75rem 2rem;
+  border: none;
+  clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-valorant:hover {
+  background-color: #ff5e6b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(255, 70, 85, 0.4);
+}
+
+.btn-valorant-outline {
+  position: relative;
+  background-color: transparent;
+  color: var(--valorant-red);
+  font-family: 'Teko', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.75rem 2rem;
+  border: 2px solid var(--valorant-red);
+  clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-valorant-outline:hover {
+  background-color: var(--valorant-red);
+  color: var(--valorant-white);
+}
+
+/* Card Style */
+.card-valorant {
+  background: linear-gradient(135deg, var(--valorant-dark) 0%, #1e2d3a 100%);
+  border: 1px solid rgba(255, 70, 85, 0.15);
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.card-valorant:hover {
+  border-color: rgba(255, 70, 85, 0.4);
+  box-shadow: 0 4px 25px rgba(255, 70, 85, 0.15);
+  transform: translateY(-3px);
+}
+
+/* Glitch Effect */
+@keyframes glitch {
+  0% { clip-path: inset(40% 0 61% 0); transform: translate(-2px, 2px); }
+  20% { clip-path: inset(92% 0 1% 0); transform: translate(2px, -2px); }
+  40% { clip-path: inset(43% 0 1% 0); transform: translate(-2px, 2px); }
+  60% { clip-path: inset(25% 0 58% 0); transform: translate(2px, -2px); }
+  80% { clip-path: inset(54% 0 7% 0); transform: translate(-2px, 2px); }
+  100% { clip-path: inset(58% 0 43% 0); transform: translate(2px, -2px); }
+}
+
+.glitch-text {
+  position: relative;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-text::before {
+  animation: glitch 2s infinite linear alternate-reverse;
+  color: var(--valorant-cyan);
+  z-index: -1;
+}
+
+.glitch-text::after {
+  animation: glitch 3s infinite linear alternate-reverse;
+  color: var(--valorant-red);
+  z-index: -2;
+}
+
+/* Pulse Animation */
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 70, 85, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(255, 70, 85, 0); }
+}
+
+.pulse-red {
+  animation: pulse-red 2s infinite;
+}
+
+/* Slide In */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in {
+  animation: slideIn 0.5s ease forwards;
+}
+
+/* Corner Accent */
+.corner-accent {
+  position: relative;
+}
+
+.corner-accent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-top: 3px solid var(--valorant-red);
+  border-left: 3px solid var(--valorant-red);
+}
+
+.corner-accent::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  border-bottom: 3px solid var(--valorant-red);
+  border-right: 3px solid var(--valorant-red);
+}
+
+/* Red Line Accent */
+.red-line-left {
+  border-left: 4px solid var(--valorant-red);
+  padding-left: 1rem;
+}
+
+/* Progress Bar */
+.progress-valorant {
+  background: linear-gradient(90deg, var(--valorant-red) 0%, #ff6b78 100%);
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--valorant-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--valorant-red);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff5e6b;
+}
+
+/* Sidebar active */
+.sidebar-active {
+  background: linear-gradient(90deg, rgba(255, 70, 85, 0.2) 0%, transparent 100%);
+  border-left: 4px solid var(--valorant-red);
+}
+
+/* Tag */
+.tag-valorant {
+  background-color: rgba(255, 70, 85, 0.15);
+  color: var(--valorant-red);
+  font-family: 'Teko', sans-serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(255, 70, 85, 0.3);
+}
+
+/* Grid pattern background */
+.bg-grid-pattern {
+  background-image: 
+    linear-gradient(rgba(255, 70, 85, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 70, 85, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* Ability card glow */
+.ability-glow:hover {
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+/* Timer */
+.timer-display {
+  font-family: 'Teko', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--valorant-red);
+  letter-spacing: 0.1em;
+}
+
+/* Korean help text */
+.korean-text {
+  color: var(--valorant-gray);
+  font-size: 0.85rem;
+}
+
+/* Section number */
+.section-number {
+  font-family: 'Teko', sans-serif;
+  font-size: 4rem;
+  font-weight: 700;
+  color: rgba(255, 70, 85, 0.15);
+  line-height: 1;
+}
+
+/* Flip card */
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Quiz option */
+.quiz-option {
+  background: var(--valorant-dark);
+  border: 2px solid rgba(255, 70, 85, 0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.quiz-option:hover {
+  border-color: var(--valorant-red);
+  background: rgba(255, 70, 85, 0.1);
+}
+
+.quiz-correct {
+  border-color: #00ff88 !important;
+  background: rgba(0, 255, 136, 0.15) !important;
+}
+
+.quiz-wrong {
+  border-color: var(--valorant-red) !important;
+  background: rgba(255, 70, 85, 0.15) !important;
+}
